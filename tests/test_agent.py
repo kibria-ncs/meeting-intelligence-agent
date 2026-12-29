@@ -14,3 +14,8 @@ def test_agent_definition():
         "track_unresolved_topics",
         "format_ledger_entry",
     }
+
+
+def test_tools_are_read_only():
+    for tool in main.TOOLS:
+        assert tool.annotations.read_only_hint is True, tool.name

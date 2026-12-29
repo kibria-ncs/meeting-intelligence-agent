@@ -57,7 +57,7 @@ async def run_extraction(
     return result
 
 
-@agents.tool(model_access="direct")
+@agents.tool(model_access="direct", annotations=agents.ToolAnnotations(read_only_hint=True))
 async def extract_participants(
     meeting_text: Annotated[str, Field(description="Full text of the meeting transcript or notes")],
 ) -> ParticipantsResult:
@@ -65,7 +65,7 @@ async def extract_participants(
     return await run_extraction(prompts.PARTICIPANTS_PROMPT, meeting_text, ParticipantsResult)
 
 
-@agents.tool(model_access="direct")
+@agents.tool(model_access="direct", annotations=agents.ToolAnnotations(read_only_hint=True))
 async def summarize_discussion(
     meeting_text: Annotated[str, Field(description="Full text of the meeting transcript or notes")],
 ) -> SummaryResult:
@@ -73,7 +73,7 @@ async def summarize_discussion(
     return await run_extraction(prompts.SUMMARY_PROMPT, meeting_text, SummaryResult)
 
 
-@agents.tool(model_access="direct")
+@agents.tool(model_access="direct", annotations=agents.ToolAnnotations(read_only_hint=True))
 async def identify_decisions(
     meeting_text: Annotated[str, Field(description="Full text of the meeting transcript or notes")],
 ) -> DecisionsResult:
@@ -81,7 +81,7 @@ async def identify_decisions(
     return await run_extraction(prompts.DECISIONS_PROMPT, meeting_text, DecisionsResult)
 
 
-@agents.tool(model_access="direct")
+@agents.tool(model_access="direct", annotations=agents.ToolAnnotations(read_only_hint=True))
 async def extract_action_items(
     meeting_text: Annotated[str, Field(description="Full text of the meeting transcript or notes")],
 ) -> ActionItemsResult:
@@ -89,7 +89,7 @@ async def extract_action_items(
     return await run_extraction(prompts.ACTION_ITEMS_PROMPT, meeting_text, ActionItemsResult)
 
 
-@agents.tool(model_access="direct")
+@agents.tool(model_access="direct", annotations=agents.ToolAnnotations(read_only_hint=True))
 async def identify_task_owners(
     meeting_text: Annotated[str, Field(description="Full text of the meeting transcript or notes")],
 ) -> OwnersResult:
@@ -97,7 +97,7 @@ async def identify_task_owners(
     return await run_extraction(prompts.OWNERS_PROMPT, meeting_text, OwnersResult)
 
 
-@agents.tool(model_access="direct")
+@agents.tool(model_access="direct", annotations=agents.ToolAnnotations(read_only_hint=True))
 async def detect_deadlines(
     meeting_text: Annotated[str, Field(description="Full text of the meeting transcript or notes")],
 ) -> DeadlinesResult:
@@ -105,7 +105,7 @@ async def detect_deadlines(
     return await run_extraction(prompts.DEADLINES_PROMPT, meeting_text, DeadlinesResult)
 
 
-@agents.tool(model_access="direct")
+@agents.tool(model_access="direct", annotations=agents.ToolAnnotations(read_only_hint=True))
 async def track_unresolved_topics(
     meeting_text: Annotated[str, Field(description="Full text of the meeting transcript or notes")],
 ) -> UnresolvedTopicsResult:

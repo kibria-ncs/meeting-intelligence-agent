@@ -16,6 +16,7 @@ packages = ["meeting_intelligence"]
 
 [dependency-groups]
 dev = [
+    "mistralai-evaluations>=0.12.1",
     "pytest>=8.0",
 ]
 

@@ -758,6 +758,7 @@ dependencies = [
 
 [package.dev-dependencies]
 dev = [
+    { name = "mistralai-evaluations" },
     { name = "pytest" },
 ]
 
@@ -765,7 +766,10 @@ dev = [
 requires-dist = [{ name = "mistralai-agents", specifier = ">=1.2.1,<1.3" }]
 
 [package.metadata.requires-dev]
-dev = [{ name = "pytest", specifier = ">=8.0" }]
+dev = [
+    { name = "mistralai-evaluations", specifier = ">=0.12.1" },
+    { name = "pytest", specifier = ">=8.0" },
+]
 
 [[package]]
 name = "meteorjson"
@@ -875,6 +879,21 @@ dependencies = [
 sdist = { url = "https://files.pythonhosted.org/packages/8c/7f/11d2937330e1cf3b071bb8a1b6e1787635650de35302d54be912358b9dc2/mistralai_agents-1.2.1.tar.gz", hash = "sha256:08a37ba354206d426ff6fb348aa3d3e09db283c6538d6145b99de568ba1b305c", size = 1198113, upload-time = "2026-12-10T08:03:33.193Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/89/c9/0a9a6c8146dded7a5698ef895adb951955e0a4cb0915a5a1a7d79e34b44b/mistralai_agents-1.2.1-py3-none-any.whl", hash = "sha256:5f43c60ceacb1db4ad949dde55ab807000a469ff9e35bb80f59af47f267f0cb8", size = 1318299, upload-time = "2026-12-10T08:03:31.345Z" },
+]
+
+[[package]]
+name = "mistralai-evaluations"
+version = "0.12.1"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "colorama" },
+    { name = "mistralai" },
+    { name = "pydantic" },
+    { name = "structlog" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/6d/d8/9b64ebe586b673c40e72e291c168d35bdae022a46c688b3f37b41180bc2a/mistralai_evaluations-0.12.1.tar.gz", hash = "sha256:0ab0cd2736e35f188a9a757f5d3eb2bbd84be02758a456e2bb5cf0f1a4cecf91", size = 205244, upload-time = "2026-12-21T13:05:54.35Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/fa/dc/62d00e578a278de20001c8dc62ea464231bc77ba7bb6949f52e7a3b9f158/mistralai_evaluations-0.12.1-py3-none-any.whl", hash = "sha256:d6b9aa3441bb9611c3af0cca8fcfa6c1fde27f68a3ab58d13742a5ae227ed602", size = 235292, upload-time = "2026-12-21T13:05:52.232Z" },
 ]
 
 [[package]]

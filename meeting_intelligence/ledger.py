@@ -19,7 +19,7 @@ def _list(items: list[str]) -> list[str]:
     return items if items else [_NONE]
 
 
-@agents.tool(model_access="direct")
+@agents.tool(model_access="direct", annotations=agents.ToolAnnotations(read_only_hint=True))
 def format_ledger_entry(
     meeting_ref: str,
     participants: ParticipantsResult,
