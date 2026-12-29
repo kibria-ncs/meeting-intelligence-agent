@@ -1,7 +1,7 @@
 # Design Sync — Meeting Notes
 
 **Date:** 2026-12-18
-**Attendees:** Alice (PM), Bob (designer), Carol (engineer)
+**Attendees:** Alice (PM), Bob (engineer), Carol (designer)
 
 ## Discussion
 
