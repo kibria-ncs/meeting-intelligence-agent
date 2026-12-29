@@ -1,3 +1,5 @@
+from pathlib import Path
+
 from mistralai import agents
 
 from meeting_intelligence.extractors import (
@@ -11,6 +13,9 @@ from meeting_intelligence.extractors import (
 )
 from meeting_intelligence.instructions import INSTRUCTIONS
 from meeting_intelligence.ledger import format_ledger_entry
+from meeting_intelligence.pre_read import compile_meeting_pre_read
+
+SKILLS = Path(__file__).with_name("skills")
 
 TOOLS = [
     extract_participants,
@@ -20,6 +25,7 @@ TOOLS = [
     identify_task_owners,
     detect_deadlines,
     track_unresolved_topics,
+    compile_meeting_pre_read,
     format_ledger_entry,
 ]
 
@@ -30,6 +36,13 @@ agent = agents.Agent(
     instructions=INSTRUCTIONS,
     tools=TOOLS,
     connectors=[agents.connector("google_drive_mcp")],
-    environment=agents.NoSandbox(),
-    builtins=agents.Builtins(skills=False, subagents=False),
+    # Locked-down sandbox: file tools only, no bash and no network. It holds the
+    # skill files; the model has no code execution.
+    environment=agents.MistralSandbox(access="files"),
+    builtins=agents.Builtins(subagents=False),
+    skills=[
+        agents.LocalSkillBundle.from_directory(SKILLS / "meeting-processing"),
+        agents.LocalSkillBundle.from_directory(SKILLS / "meeting-pre-read"),
+        agents.LocalSkillBundle.from_directory(SKILLS / "ledger-maintenance"),
+    ],
 )

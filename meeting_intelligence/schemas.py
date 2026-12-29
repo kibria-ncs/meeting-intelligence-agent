@@ -61,3 +61,17 @@ class UnresolvedTopic(BaseModel):
 
 class UnresolvedTopicsResult(BaseModel):
     topics: list[UnresolvedTopic] = Field(default_factory=list)
+
+
+class PreReadItem(BaseModel):
+    item: str
+    owner: str | None = None
+    deadline: str | None = None
+
+
+class PreReadResult(BaseModel):
+    due_items: list[PreReadItem] = Field(default_factory=list)
+    open_topics: list[str] = Field(default_factory=list)
+    decisions_context: list[str] = Field(default_factory=list)
+    suggested_reading: list[str] = Field(default_factory=list)
+    notes: str = ""

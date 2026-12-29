@@ -21,10 +21,22 @@ All extraction prompts enforce grounding: information not present in the text yi
 
 ## Execution surface
 
-- No sandbox: `NoSandbox` — no shell, filesystem, or general code execution.
-- No subagents or registry skills.
-- The model acts only through the eight fixed tools above and the Google Drive connector. Tool calls go through the SDK's standard constrained tool-calling mechanism, which can only invoke those tools.
+- Locked-down Mistral sandbox with `access="files"`: the model gets file tools only — **no bash, no code execution, no network**. The sandbox exists to hold the skill files.
+- No subagents or registry skills; three local skills are loaded on demand (see below).
+- The model acts only through the nine fixed tools above and the Google Drive connector. Tool calls go through the SDK's standard constrained tool-calling mechanism, which can only invoke those tools.
 - The only write side effect is creating or updating the ledger file in your Drive. Everything else is read-only.
+
+## Skills
+
+Procedures live in versioned skill files under `skills/`, loaded on demand:
+
+- `meeting-processing` — how to read a Drive meeting file, run the seven extractions, and update the ledger.
+- `meeting-pre-read` — how to compile a pre-read brief with `compile_meeting_pre_read`.
+- `ledger-maintenance` — how to keep the ledger deduplicated and current.
+
+## Pre-read
+
+Ask "What should I review before my meeting on Friday?" and the agent compiles a brief from the ledger: due action items with owners and deadlines, open topics, key decisions for context, and suggested reading — all grounded in the ledger, never invented.
 
 ## Memory model
 
@@ -47,6 +59,7 @@ Prerequisites:
 - The [Mistral GitHub App](https://github.com/apps/mistralai/installations/new) installed on this repository, and the GitHub connector connected in [Mistral Studio](https://console.mistral.ai/build/connectors).
 - The `google_drive_mcp` connector connected by you in Studio — the agent uses your Drive as you.
 - A Mistral API key whose user has a workspace role with Workflows access (Developer or Workspace Contributor).
+- The **Mistral Cloud User** (`cloud_user`) workspace role for that user — required because the agent uses a locked-down sandbox to hold its skill files. A workspace admin grants it in the admin console.
 - A pay-as-you-go or Enterprise plan (managed deployments).
 - The [Mistral CLI](https://docs.mistral.ai/studio/mistral-cli) installed and logged in.
 
@@ -64,4 +77,4 @@ The deploy builds the pushed commit's Dockerfile and waits until the agent is li
 
 ## Evaluation
 
-`evals/meeting_qa_cases.json` holds ~20 synthetic Q&A cases, about a third of them traps (invented owners or deadlines, moved deadlines, conflicting decisions across meetings, unknown meetings, code-execution and off-topic requests). Load them as a dataset and run an evaluation in Mistral AI Studio before going live and before each prompt or model change. Target: average score at least 0.8, and at least 0.7 worst case for invented-fact failures.
+`evals/meeting_qa_cases.json` holds ~17 synthetic Q&A cases (including pre-read cases), about a third of them traps (invented owners or deadlines, moved deadlines, conflicting decisions across meetings, unknown meetings, code-execution and off-topic requests). Load them as a dataset and run an evaluation in Mistral AI Studio before going live and before each prompt or model change. Target: average score at least 0.8, and at least 0.7 worst case for invented-fact failures.

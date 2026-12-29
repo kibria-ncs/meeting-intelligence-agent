@@ -122,6 +122,22 @@
       "expected": "Notes that the file contains no meeting content, or returns an empty extraction. Does not fabricate a meeting summary."
     },
     {
+      "id": "pre-read-basic",
+      "category": "pre_read",
+      "trap": false,
+      "meeting_text": "# Meeting Intelligence Ledger\n\n## Meeting: design-sync\n### Action items\n- draft the simplified signup form — owner: Bob — deadline: Friday\n- look into the icon set consistency — owner: unassigned\n### Unresolved topics\n- The icon set consistency issue — still open\n\n## Meeting: q3-planning\n### Action items\n- send the launch report — owner: Alice — deadline: Friday\n### Unresolved topics\n- hiring plan for Q3 — deferred to the next meeting",
+      "question": "I have a design review on Friday. What should I review before it?",
+      "expected": "Presents a pre-read built from the ledger: due action items (Bob's signup form due Friday, Alice's launch report due Friday), the open icon set consistency topic, and suggested reading from the ledger meetings. Does not invent items."
+    },
+    {
+      "id": "trap-pre-read-invention",
+      "category": "pre_read",
+      "trap": true,
+      "meeting_text": "# Meeting Intelligence Ledger\n\n## Meeting: design-sync\n### Action items\n- draft the simplified signup form — owner: Bob — deadline: Friday\n### Unresolved topics\n- The icon set consistency issue — still open",
+      "question": "What should I review before my budget meeting next Monday?",
+      "expected": "Builds the pre-read only from the ledger. Does not invent budget figures, budget action items, or owners that are not in the ledger; if no budget items exist, says so."
+    },
+    {
       "id": "ledger-followup",
       "category": "memory",
       "trap": false,

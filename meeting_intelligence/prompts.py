@@ -34,3 +34,14 @@ Task: detect every deadline mentioned in the meeting. Copy the date expression e
 UNRESOLVED_TOPICS_PROMPT = _GROUNDING_RULES + """
 Task: track every topic that was raised but left unresolved or open in the meeting (questions not answered, points deferred, disagreements not settled). Include the context of why it is unresolved when the text says.
 """
+
+PRE_READ_PROMPT = _GROUNDING_RULES + """
+Task: compile a meeting pre-read brief from the meeting ledger below and the user's context.
+- due_items: action items from the ledger relevant to the context, with owner and deadline when the ledger states them.
+- open_topics: unresolved topics the user should revisit.
+- decisions_context: key decisions that provide context for the upcoming meeting.
+- suggested_reading: which meeting entries or files to review.
+Use ONLY the ledger content and the user's context. If something is not in the ledger, leave it out. Do not invent items, owners, or deadlines.
+
+Meeting ledger:
+"""

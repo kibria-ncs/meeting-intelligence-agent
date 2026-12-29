@@ -12,6 +12,7 @@ def test_agent_definition():
         "identify_task_owners",
         "detect_deadlines",
         "track_unresolved_topics",
+        "compile_meeting_pre_read",
         "format_ledger_entry",
     }
 
