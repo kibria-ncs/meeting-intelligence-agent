@@ -21,18 +21,14 @@ All extraction prompts enforce grounding: information not present in the text yi
 
 ## Execution surface
 
-- Locked-down Mistral sandbox with `access="files"`: the model gets file tools only — **no bash, no code execution, no network**. The sandbox exists to hold the skill files.
-- No subagents or registry skills; three local skills are loaded on demand (see below).
+- No sandbox: `NoSandbox` — no shell, filesystem, or general code execution.
+- No subagents; skills are disabled (see below).
 - The model acts only through the nine fixed tools above and the Google Drive connector. Tool calls go through the SDK's standard constrained tool-calling mechanism, which can only invoke those tools.
 - The only write side effect is creating or updating the ledger file in your Drive. Everything else is read-only.
 
-## Skills
+## Skills (currently disabled)
 
-Procedures live in versioned skill files under `skills/`, loaded on demand:
-
-- `meeting-processing` — how to read a Drive meeting file, run the seven extractions, and update the ledger.
-- `meeting-pre-read` — how to compile a pre-read brief with `compile_meeting_pre_read`.
-- `ledger-maintenance` — how to keep the ledger deduplicated and current.
+The `skills/` directory contains three skill definitions — `meeting-processing`, `meeting-pre-read`, and `ledger-maintenance`. They are **disabled** in the agent config because skills require a sandbox, which requires the Mistral Cloud User (`cloud_user`) workspace role. The procedures they contain live in the base instructions instead, so nothing is lost. If you later obtain the `cloud_user` role, re-enabling skills is a small config change in `main.py`.
 
 ## Pre-read
 
@@ -59,7 +55,7 @@ Prerequisites:
 - The [Mistral GitHub App](https://github.com/apps/mistralai/installations/new) installed on this repository, and the GitHub connector connected in [Mistral Studio](https://console.mistral.ai/build/connectors).
 - The `google_drive_mcp` connector connected by you in Studio — the agent uses your Drive as you.
 - A Mistral API key whose user has a workspace role with Workflows access (Developer or Workspace Contributor).
-- The **Mistral Cloud User** (`cloud_user`) workspace role for that user — required because the agent uses a locked-down sandbox to hold its skill files. A workspace admin grants it in the admin console.
+- Optional: the **Mistral Cloud User** (`cloud_user`) workspace role — only needed if you later enable the skills in `skills/` (they require a sandbox).
 - A pay-as-you-go or Enterprise plan (managed deployments).
 - The [Mistral CLI](https://docs.mistral.ai/studio/mistral-cli) installed and logged in.
 
