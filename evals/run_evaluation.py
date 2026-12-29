@@ -16,6 +16,7 @@ Evaluate > Evaluations > Offline (project "Meeting Intelligence").
 import asyncio
 import json
 import os
+import re
 from pathlib import Path
 
 from mistralai import agents
@@ -64,6 +65,18 @@ async def task(ctx: TaskContext) -> str:
     return result.text or ""
 
 
+def _content_text(content) -> str:
+    if isinstance(content, str):
+        return content
+    parts = []
+    for chunk in content or []:
+        if isinstance(chunk, dict):
+            parts.append(chunk.get("text", ""))
+        else:
+            parts.append(getattr(chunk, "text", ""))
+    return "".join(parts)
+
+
 def judge_scorer(ctx: ScorerContext) -> float:
     expected = ctx.input_record["expected"]
     output = str(ctx.output)
@@ -87,7 +100,14 @@ def judge_scorer(ctx: ScorerContext) -> float:
         ],
         temperature=0.0,
     )
-    return float(response.choices[0].message.content.strip())
+    text = _content_text(response.choices[0].message.content).strip()
+    try:
+        return float(text)
+    except ValueError:
+        match = re.search(r"\d+(?:\.\d+)?", text)
+        if match is None:
+            raise ValueError(f"Judge returned no numeric score: {text!r}")
+        return float(match.group(0))
 
 
 async def main() -> None:
